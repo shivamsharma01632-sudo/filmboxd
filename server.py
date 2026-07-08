@@ -91,7 +91,7 @@ def signup(user: User):
     users_db[user.username] = hashed_password
     return {"message": "User registered successfully"}
 
-@app.post("/login")
+@app.post("/logins")
 def login(user: User):
     stored_hashed_password = users_db.get(user.username)
     if not stored_hashed_password or not verify_passwords(user.password, stored_hashed_password):
