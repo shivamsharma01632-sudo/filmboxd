@@ -39,7 +39,7 @@ def reader():
             data = json.loads(content)
             return data
     except FileNotFoundError:
-        return {}
+     return {}
 
 @app.post("/create")
 def creation(user: data1):
@@ -111,11 +111,9 @@ def verify_passwords(password:str, hashed:str)->bool:
 async def read_root():
     with open("index.html", "r") as f:
         return f.read()
-
-# A protected endpoint (example)
-@app.get("/protected")
+    
+@app.get("/protect")
 def protected_route():
-    # In a real application, you'd use FastAPI's dependency injection
-    # to check for a valid token here.
+   
     return {"message": "This is a protected resource! You are authenticated."}
 
